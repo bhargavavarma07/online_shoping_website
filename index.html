@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopHub - Online Shopping Website</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="navbar">
+    <div class="navbar-left">
+      <a href="index.html" class="logo">ShopHub</a>
+      <div class="search-container">
+        <input type="text" placeholder="Search products...">
+        <button>🔍</button>
+      </div>
+    </div>
+    <div class="navbar-right">
+      <a href="login.html" class="nav-link">👤 Sign In</a>
+      <a href="index.html" class="nav-link">❓ Help</a>
+      <a href="cart.html" class="nav-link">
+        🛒 Cart
+        <span class="cart-count">0</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Secondary Navbar -->
+  <div class="secondary-navbar">
+    <a href="index.html">🏠 Home</a>
+    <a href="catalogue.html">📦 All Products</a>
+    <a href="catalogue.html">⚡ Deals</a>
+    <a href="catalogue.html">👕 Fashion</a>
+    <a href="catalogue.html">📱 Electronics</a>
+    <a href="catalogue.html">🏠 Home & Kitchen</a>
+    <a href="catalogue.html">📚 Books</a>
+  </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+  <h1>Welcome to ShopHub</h1>
+  <p>Your one-stop destination for quality products at unbeatable prices</p>
+  <button class="btn btn-block" onclick="window.location.href='catalogue.html'" style="max-width: 200px; margin: 0 auto;">
+    Shop Now
+  </button>
+</section>
+
+<!-- CATEGORIES -->
+<section class="container">
+  <h2 style="margin: 30px 0 20px 0;">Featured Categories</h2>
+  <div class="categories-container">
+    <div class="category-card" onclick="window.location.href='catalogue.html'">
+      <div class="category-icon">👕</div>
+      <div class="category-name">Fashion</div>
+    </div>
+    <div class="category-card" onclick="window.location.href='catalogue.html'">
+      <div class="category-icon">📱</div>
+      <div class="category-name">Electronics</div>
+    </div>
+    <div class="category-card" onclick="window.location.href='catalogue.html'">
+      <div class="category-icon">🏠</div>
+      <div class="category-name">Home & Kitchen</div>
+    </div>
+    <div class="category-card" onclick="window.location.href='catalogue.html'">
+      <div class="category-icon">📚</div>
+      <div class="category-name">Books</div>
+    </div>
+    <div class="category-card" onclick="window.location.href='catalogue.html'">
+      <div class="category-icon">⚽</div>
+      <div class="category-name">Sports</div>
+    </div>
+    <div class="category-card" onclick="window.location.href='catalogue.html'">
+      <div class="category-icon">💄</div>
+      <div class="category-name">Beauty</div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="container">
+  <h2 style="margin: 30px 0 20px 0;">Featured Products</h2>
+  <div class="products-container">
+    <!-- Product 1 -->
+    <div class="product-card">
+      <div class="product-image">👔</div>
+      <div class="product-info">
+        <div class="product-title">Premium Wireless Headphones</div>
+        <div class="product-rating">★★★★★ (2,543 reviews)</div>
+        <div class="product-price">$79.99</div>
+        <div>
+          <span class="product-original-price">$129.99</span>
+          <span class="product-discount">38% OFF</span>
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart('p1', 'Premium Wireless Headphones', 79.99, '👔')">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card">
+      <div class="product-image">👟</div>
+      <div class="product-info">
+        <div class="product-title">Comfortable Running Shoes</div>
+        <div class="product-rating">★★★★☆ (1,892 reviews)</div>
+        <div class="product-price">$89.99</div>
+        <div>
+          <span class="product-original-price">$149.99</span>
+          <span class="product-discount">40% OFF</span>
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart('p2', 'Comfortable Running Shoes', 89.99, '👟')">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product 3 -->
+    <div class="product-card">
+      <div class="product-image">📱</div>
+      <div class="product-info">
+        <div class="product-title">Smartphone 6.5" Display</div>
+        <div class="product-rating">★★★★★ (5,120 reviews)</div>
+        <div class="product-price">$349.99</div>
+        <div>
+          <span class="product-original-price">$499.99</span>
+          <span class="product-discount">30% OFF</span>
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart('p3', 'Smartphone 6.5 Display', 349.99, '📱')">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product 4 -->
+    <div class="product-card">
+      <div class="product-image">⌚</div>
+      <div class="product-info">
+        <div class="product-title">Smart Watch Fitness Tracker</div>
+        <div class="product-rating">★★★★☆ (3,456 reviews)</div>
+        <div class="product-price">$199.99</div>
+        <div>
+          <span class="product-original-price">$299.99</span>
+          <span class="product-discount">33% OFF</span>
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart('p4', 'Smart Watch Fitness Tracker', 199.99, '⌚')">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product 5 -->
+    <div class="product-card">
+      <div class="product-image">🎒</div>
+      <div class="product-info">
+        <div class="product-title">Durable Travel Backpack</div>
+        <div class="product-rating">★★★★★ (4,789 reviews)</div>
+        <div class="product-price">$49.99</div>
+        <div>
+          <span class="product-original-price">$89.99</span>
+          <span class="product-discount">44% OFF</span>
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart('p5', 'Durable Travel Backpack', 49.99, '🎒')">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product 6 -->
+    <div class="product-card">
+      <div class="product-image">💻</div>
+      <div class="product-info">
+        <div class="product-title">Ultra-Thin Laptop 15.6"</div>
+        <div class="product-rating">★★★★★ (6,234 reviews)</div>
+        <div class="product-price">$799.99</div>
+        <div>
+          <span class="product-original-price">$1,199.99</span>
+          <span class="product-discount">33% OFF</span>
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart('p6', 'Ultra-Thin Laptop 15.6', 799.99, '💻')">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product 7 -->
+    <div class="product-card">
+      <div class="product-image">📷</div>
+      <div class="product-info">
+        <div class="product-title">Digital Camera Pro Edition</div>
+        <div class="product-rating">★★★★☆ (2,145 reviews)</div>
+        <div class="product-price">$599.99</div>
+        <div>
+          <span class="product-original-price">$899.99</span>
+          <span class="product-discount">33% OFF</span>
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart('p7', 'Digital Camera Pro Edition', 599.99, '📷')">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Product 8 -->
+    <div class="product-card">
+      <div class="product-image">🎧</div>
+      <div class="product-info">
+        <div class="product-title">Studio Pro Headphones</div>
+        <div class="product-rating">★★★★★ (3,876 reviews)</div>
+        <div class="product-price">$249.99</div>
+        <div>
+          <span class="product-original-price">$399.99</span>
+          <span class="product-discount">37% OFF</span>
+        </div>
+        <button class="add-to-cart-btn" onclick="addToCart('p8', 'Studio Pro Headphones', 249.99, '🎧')">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>Get to Know Us</h4>
+      <ul>
+        <li><a href="#">About ShopHub</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press Releases</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Connect with Us</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Twitter</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Make Money with Us</h4>
+      <ul>
+        <li><a href="#">Sell on ShopHub</a></li>
+        <li><a href="#">Become an Affiliate</a></li>
+        <li><a href="#">Advertise Your Products</a></li>
+        <li><a href="#">Become a Vendor</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Help & Settings</h4>
+      <ul>
+        <li><a href="#">Account</a></li>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 ShopHub. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>

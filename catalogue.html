@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue - ShopHub</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="navbar">
+    <div class="navbar-left">
+      <a href="index.html" class="logo">ShopHub</a>
+      <div class="search-container">
+        <input 
+          type="text" 
+          data-search
+          placeholder="Search products..."
+          onkeyup="filterProducts()"
+        >
+        <button onclick="filterProducts()">🔍</button>
+      </div>
+    </div>
+    <div class="navbar-right">
+      <a href="login.html" class="nav-link">👤 Sign In</a>
+      <a href="index.html" class="nav-link">❓ Help</a>
+      <a href="cart.html" class="nav-link">
+        🛒 Cart
+        <span class="cart-count">0</span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Secondary Navbar -->
+  <div class="secondary-navbar">
+    <a href="index.html">🏠 Home</a>
+    <a href="catalogue.html">📦 All Products</a>
+    <a href="catalogue.html">⚡ Deals</a>
+    <a href="catalogue.html">👕 Fashion</a>
+    <a href="catalogue.html">📱 Electronics</a>
+  </div>
+</header>
+
+<!-- MAIN CONTENT -->
+<main class="container-with-sidebar">
+  <!-- SIDEBAR - FILTERS -->
+  <aside class="sidebar">
+    <h3>Filter Products</h3>
+
+    <!-- Price Filter -->
+    <div class="filter-group">
+      <h4 style="font-size: 13px; margin-bottom: 10px;">Price Range</h4>
+      <div class="form-group">
+        <label for="minPrice" style="font-size: 12px;">Min Price: $<span id="minPriceDisplay">0</span></label>
+        <input 
+          type="range" 
+          id="minPrice"
+          data-min-price
+          min="0" 
+          max="1000" 
+          value="0"
+          style="width: 100%; cursor: pointer;"
+          onchange="filterProducts(); document.getElementById('minPriceDisplay').textContent = this.value;"
+        >
+      </div>
+      <div class="form-group" style="margin-top: 10px;">
+        <label for="maxPrice" style="font-size: 12px;">Max Price: $<span id="maxPriceDisplay">10000</span></label>
+        <input 
+          type="range" 
+          id="maxPrice"
+          data-max-price
+          min="0" 
+          max="10000" 
+          value="10000"
+          style="width: 100%; cursor: pointer;"
+          onchange="filterProducts(); document.getElementById('maxPriceDisplay').textContent = this.value;"
+        >
+      </div>
+    </div>
+
+    <!-- Category Filter -->
+    <div class="filter-group">
+      <h4 style="font-size: 13px; margin-bottom: 10px;">Category</h4>
+      <div class="filter-option">
+        <input type="checkbox" id="cat-all" checked onchange="filterProducts()">
+        <label for="cat-all">All Categories</label>
+      </div>
+      <div class="filter-option">
+        <input type="checkbox" id="cat-electronics" onchange="filterProducts()">
+        <label for="cat-electronics">Electronics</label>
+      </div>
+      <div class="filter-option">
+        <input type="checkbox" id="cat-fashion" onchange="filterProducts()">
+        <label for="cat-fashion">Fashion</label>
+      </div>
+      <div class="filter-option">
+        <input type="checkbox" id="cat-home" onchange="filterProducts()">
+        <label for="cat-home">Home & Kitchen</label>
+      </div>
+      <div class="filter-option">
+        <input type="checkbox" id="cat-sports" onchange="filterProducts()">
+        <label for="cat-sports">Sports</label>
+      </div>
+    </div>
+
+    <!-- Rating Filter -->
+    <div class="filter-group">
+      <h4 style="font-size: 13px; margin-bottom: 10px;">Customer Reviews</h4>
+      <div class="filter-option">
+        <input type="checkbox" id="rating-4">
+        <label for="rating-4">★★★★★ 4 & up</label>
+      </div>
+      <div class="filter-option">
+        <input type="checkbox" id="rating-3">
+        <label for="rating-3">★★★☆☆ 3 & up</label>
+      </div>
+      <div class="filter-option">
+        <input type="checkbox" id="rating-2">
+        <label for="rating-2">★★☆☆☆ 2 & up</label>
+      </div>
+    </div>
+
+    <!-- Discount Filter -->
+    <div class="filter-group">
+      <h4 style="font-size: 13px; margin-bottom: 10px;">Discount</h4>
+      <div class="filter-option">
+        <input type="checkbox" id="discount-20">
+        <label for="discount-20">20% or more</label>
+      </div>
+      <div class="filter-option">
+        <input type="checkbox" id="discount-30">
+        <label for="discount-30">30% or more</label>
+      </div>
+      <div class="filter-option">
+        <input type="checkbox" id="discount-40">
+        <label for="discount-40">40% or more</label>
+      </div>
+    </div>
+
+    <!-- Reset Filter -->
+    <button 
+      class="btn btn-secondary btn-block" 
+      onclick="location.reload()"
+      style="margin-top: 20px;"
+    >
+      Reset Filters
+    </button>
+  </aside>
+
+  <!-- PRODUCTS SECTION -->
+  <section class="main-content">
+    <!-- Sort Options -->
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; background: white; padding: 15px; border-radius: 4px;">
+      <p style="font-size: 14px; color: #666;">
+        <strong>Sort by:</strong>
+      </p>
+      <select onchange="sortProducts(this.value)" style="padding: 8px; border: 1px solid var(--border-color); border-radius: 4px; cursor: pointer;">
+        <option value="">Relevance</option>
+        <option value="price-low">Price: Low to High</option>
+        <option value="price-high">Price: High to Low</option>
+        <option value="title-asc">Title: A to Z</option>
+      </select>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-container">
+      <!-- Product 1 -->
+      <div class="product-card">
+        <div class="product-image">👔</div>
+        <div class="product-info">
+          <div class="product-title">Premium Cotton T-Shirt</div>
+          <div class="product-rating">★★★★★ (1,234 reviews)</div>
+          <div class="product-price">$24.99</div>
+          <div>
+            <span class="product-original-price">$49.99</span>
+            <span class="product-discount">50% OFF</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart('c1', 'Premium Cotton T-Shirt', 24.99, '👔')">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card">
+        <div class="product-image">👟</div>
+        <div class="product-info">
+          <div class="product-title">Sports Sneakers White</div>
+          <div class="product-rating">★★★★☆ (892 reviews)</div>
+          <div class="product-price">$59.99</div>
+          <div>
+            <span class="product-original-price">$99.99</span>
+            <span class="product-discount">40% OFF</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart('c2', 'Sports Sneakers White', 59.99, '👟')">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card">
+        <div class="product-image">📱</div>
+        <div class="product-info">
+          <div class="product-title">5G Smartphone Black</div>
+          <div class="product-rating">★★★★★ (5,678 reviews)</div>
+          <div class="product-price">$449.99</div>
+          <div>
+            <span class="product-original-price">$699.99</span>
+            <span class="product-discount">35% OFF</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart('c3', '5G Smartphone Black', 449.99, '📱')">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card">
+        <div class="product-image">⌚</div>
+        <div class="product-info">
+          <div class="product-title">Smartwatch Series 8</div>
+          <div class="product-rating">★★★★☆ (3,421 reviews)</div>
+          <div class="product-price">$279.99</div>
+          <div>
+            <span class="product-original-price">$399.99</span>
+            <span class="product-discount">30% OFF</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart('c4', 'Smartwatch Series 8', 279.99, '⌚')">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card">
+        <div class="product-image">🎒</div>
+        <div class="product-info">
+          <div class="product-title">Business Laptop Backpack</div>
+          <div class="product-rating">★★★★★ (2,156 reviews)</div>
+          <div class="product-price">$34.99</div>
+          <div>
+            <span class="product-original-price">$69.99</span>
+            <span class="product-discount">50% OFF</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart('c5', 'Business Laptop Backpack', 34.99, '🎒')">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 6 -->
+      <div class="product-card">
+        <div class="product-image">💻</div>
+        <div class="product-info">
+          <div class="product-title">Gaming Laptop RTX 4060</div>
+          <div class="product-rating">★★★★★ (4,432 reviews)</div>
+          <div class="product-price">$899.99</div>
+          <div>
+            <span class="product-original-price">$1,299.99</span>
+            <span class="product-discount">30% OFF</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart('c6', 'Gaming Laptop RTX 4060', 899.99, '💻')">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 7 -->
+      <div class="product-card">
+        <div class="product-image">📷</div>
+        <div class="product-info">
+          <div class="product-title">Digital Camera 4K Video</div>
+          <div class="product-rating">★★★★☆ (1,899 reviews)</div>
+          <div class="product-price">$699.99</div>
+          <div>
+            <span class="product-original-price">$999.99</span>
+            <span class="product-discount">30% OFF</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart('c7', 'Digital Camera 4K Video', 699.99, '📷')">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 8 -->
+      <div class="product-card">
+        <div class="product-image">🎧</div>
+        <div class="product-info">
+          <div class="product-title">Bluetooth Wireless Earbuds</div>
+          <div class="product-rating">★★★★★ (3,765 reviews)</div>
+          <div class="product-price">$49.99</div>
+          <div>
+            <span class="product-original-price">$99.99</span>
+            <span class="product-discount">50% OFF</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart('c8', 'Bluetooth Wireless Earbuds', 49.99, '🎧')">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 9 -->
+      <div class="product-card">
+        <div class="product-image">🧥</div>
+        <div class="product-info">
+          <div class="product-title">Winter Jacket Waterproof</div>
+          <div class="product-rating">★★★★☆ (2,543 reviews)</div>
+          <div class="product-price">$79.99</div>
+          <div>
+            <span class="product-original-price">$129.99</span>
+            <span class="product-discount">38% OFF</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart('c9', 'Winter Jacket Waterproof', 79.99, '🧥')">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 10 -->
+      <div class="product-card">
+        <div class="product-image">👕</div>
+        <div class="product-info">
+          <div class="product-title">Casual Polo Shirt</div>
+          <div class="product-rating">★★★★★ (1,876 reviews)</div>
+          <div class="product-price">$29.99</div>
+          <div>
+            <span class="product-original-price">$59.99</span>
+            <span class="product-discount">50% OFF</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart('c10', 'Casual Polo Shirt', 29.99, '👕')">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 11 -->
+      <div class="product-card">
+        <div class="product-image">⚽</div>
+        <div class="product-info">
+          <div class="product-title">Professional Soccer Ball</div>
+          <div class="product-rating">★★★★☆ (956 reviews)</div>
+          <div class="product-price">$39.99</div>
+          <div>
+            <span class="product-original-price">$59.99</span>
+            <span class="product-discount">33% OFF</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart('c11', 'Professional Soccer Ball', 39.99, '⚽')">Add to Cart</button>
+        </div>
+      </div>
+
+      <!-- Product 12 -->
+      <div class="product-card">
+        <div class="product-image">🍳</div>
+        <div class="product-info">
+          <div class="product-title">Non-stick Cookware Set</div>
+          <div class="product-rating">★★★★★ (4,321 reviews)</div>
+          <div class="product-price">$89.99</div>
+          <div>
+            <span class="product-original-price">$149.99</span>
+            <span class="product-discount">40% OFF</span>
+          </div>
+          <button class="add-to-cart-btn" onclick="addToCart('c12', 'Non-stick Cookware Set', 89.99, '🍳')">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="pagination">
+      <a href="#" onclick="return false">◀ Previous</a>
+      <span class="active">1</span>
+      <a href="#" onclick="return false">2</a>
+      <a href="#" onclick="return false">3</a>
+      <a href="#" onclick="return false">4</a>
+      <a href="#" onclick="return false">Next ▶</a>
+    </div>
+  </section>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>Get to Know Us</h4>
+      <ul>
+        <li><a href="#">About ShopHub</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Press Releases</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Connect with Us</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Twitter</a></li>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Make Money with Us</h4>
+      <ul>
+        <li><a href="#">Sell on ShopHub</a></li>
+        <li><a href="#">Become an Affiliate</a></li>
+        <li><a href="#">Advertise Your Products</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Help & Settings</h4>
+      <ul>
+        <li><a href="#">Account</a></li>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 ShopHub. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>

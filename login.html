@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - ShopHub</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header">
+  <div class="navbar">
+    <div class="navbar-left">
+      <a href="index.html" class="logo">ShopHub</a>
+    </div>
+    <div class="navbar-right">
+      <a href="register.html" class="nav-link">New here? Sign up</a>
+    </div>
+  </div>
+</header>
+
+<!-- LOGIN FORM -->
+<main class="container">
+  <div class="form-container">
+    <h2>Sign In</h2>
+    
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          placeholder="Enter your email"
+          required
+        >
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input 
+          type="password" 
+          id="password" 
+          name="password" 
+          placeholder="Enter your password"
+          required
+        >
+      </div>
+
+      <div class="form-group checkbox-group">
+        <input type="checkbox" id="remember" name="remember">
+        <label for="remember">Remember me</label>
+      </div>
+
+      <button type="submit" class="btn btn-block">Sign In</button>
+    </form>
+
+    <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+      <p style="font-size: 13px; color: #666; margin-bottom: 15px;">By signing in you agree to ShopHub's <a href="#" style="color: var(--primary-color); text-decoration: none;">Conditions of Use</a> and <a href="#" style="color: var(--primary-color); text-decoration: none;">Privacy Notice</a>.</p>
+    </div>
+
+    <div style="background-color: var(--light-bg); padding: 15px; border-radius: 4px; margin-top: 20px;">
+      <p style="font-size: 13px; margin-bottom: 10px;"><strong>New to ShopHub?</strong></p>
+      <a href="register.html" class="btn btn-secondary btn-block">Create your ShopHub account</a>
+    </div>
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-section">
+      <h4>Get to Know Us</h4>
+      <ul>
+        <li><a href="#">About ShopHub</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Connect with Us</h4>
+      <ul>
+        <li><a href="#">Facebook</a></li>
+        <li><a href="#">Twitter</a></li>
+      </ul>
+    </div>
+    <div class="footer-section">
+      <h4>Help</h4>
+      <ul>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 ShopHub. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="assets/js/script.js"></script>
+</body>
+</html>
